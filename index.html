@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Python CLI Guide</title>
+    <link rel="stylesheet" href="Technical.css" />
+  </head>
+  <body>
+    <nav id="navbar">
+      <header>Python CLI Guide</header>
+      <a class="nav-link" href="#Getting_Started">Getting Started</a>
+      <a class="nav-link" href="#Virtual_Environments">Virtual Environments</a>
+      <a class="nav-link" href="#Running_Scripts">Running Scripts</a>
+      <a class="nav-link" href="#Managing_Packages">Managing Packages</a>
+      <a class="nav-link" href="#Debugging_Basics">Debugging Basics</a>
+    </nav>
+
+    <main id="main-doc">
+      <section class="main-section" id="Getting_Started">
+        <header>Getting Started</header>
+        <p>
+          Command-line tools help you inspect environments, run scripts quickly,
+          and automate repetitive development tasks without leaving your terminal.
+        </p>
+        <p>
+          Start by checking which Python version is installed on your machine
+          and confirming that it matches the version expected by your project.
+        </p>
+        <code>python3 --version</code>
+        <ul>
+          <li>Verify the active Python binary path before installing tools.</li>
+          <li>Keep global system packages clean and isolated from projects.</li>
+        </ul>
+      </section>
+
+      <section class="main-section" id="Virtual_Environments">
+        <header>Virtual Environments</header>
+        <p>
+          A virtual environment creates a self-contained directory containing a
+          Python installation and its own dependencies for a single project.
+        </p>
+        <p>
+          Using isolated environments prevents version conflicts when two projects
+          require incompatible versions of the same library.
+        </p>
+        <code>python3 -m venv .venv</code>
+        <ul>
+          <li>Create a new environment at the root of your project folder.</li>
+          <li>Activate the environment before running or installing packages.</li>
+          <li>Exclude virtual environment folders from version control.</li>
+        </ul>
+      </section>
+
+      <section class="main-section" id="Running_Scripts">
+        <header>Running Scripts</header>
+        <p>
+          Once your environment is active, you can execute Python files directly
+          from the command line and pass arguments or flags as needed.
+        </p>
+        <p>
+          Always run scripts from the intended working directory so relative file
+          paths resolve predictably across machines.
+        </p>
+        <code>python3 app.py --verbose</code>
+        <ul>
+          <li>Check exit codes after commands finish to spot failures early.</li>
+          <li>Use clear CLI flags instead of hardcoding runtime options.</li>
+        </ul>
+      </section>
+
+      <section class="main-section" id="Managing_Packages">
+        <header>Managing Packages</header>
+        <p>
+          Package managers install third-party libraries from registries and record
+          exact versions so teammates can reproduce the setup reliably.
+        </p>
+        <p>
+          Pinning dependencies reduces surprises during deployments and makes
+          upgrading libraries easier to test one change at a time.
+        </p>
+        <code>pip install -r requirements.txt</code>
+        <ul>
+          <li>Install dependencies inside an active virtual environment.</li>
+          <li>Update lock or requirements files after adding new packages.</li>
+        </ul>
+      </section>
+
+      <section class="main-section" id="Debugging_Basics">
+        <header>Debugging Basics</header>
+        <p>
+          When a command fails, read the full traceback from bottom to top to
+          find the exact line and exception that triggered the error.
+        </p>
+        <p>
+          Reproducing the issue with minimal input and inspecting variable states
+          helps isolate bugs faster than guessing at syntax changes.
+        </p>
+        <code>python3 -m pdb script.py</code>
+        <ul>
+          <li>Check environment variables and working directories first.</li>
+          <li>Test small functions independently to narrow down failures.</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
